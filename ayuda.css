@@ -1,0 +1,10 @@
+.help-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.help-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(24px,3vw,36px);border:1px solid var(--line);border-radius:var(--r);background:var(--soft)}
+.help-number{color:var(--blue-strong);font-weight:700;font-size:13px;letter-spacing:.08em}
+.help-card h3,.help-details h3{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(24px,2vw,30px);line-height:1.1}
+.help-card p,.help-details p{margin:0;color:var(--muted);line-height:1.6}
+.help-card .go{margin-top:auto;padding-top:8px}
+.help-details article{padding:0 0 24px;margin:0 0 24px;border-bottom:1px solid var(--line)}
+.help-details article:last-child{border:0;margin:0;padding:0}
+.help-details p{margin-top:9px}
+@media(max-width:700px){.help-cards{grid-template-columns:1fr}}

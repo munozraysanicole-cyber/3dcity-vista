@@ -1,0 +1,32 @@
+.store-theme{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:8px 12px;font:600 13px Barlow,Arial,sans-serif;white-space:nowrap}
+.store-theme:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+html[data-store-theme="white"]{--base:#fff;--base-ink:#071313;--card:#fff;--card-ink:#071313;--muted:#405153;--soft:#f5f7f7;--line:rgba(7,19,19,.15);--stage:#fff!important;--ink:#071313!important}
+html[data-store-theme="white"] .stage>div{opacity:0!important}
+html[data-store-theme="white"] .hero{background:#fff;color:#071313}
+html[data-store-theme="white"] .hero-bg{display:block;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.97) 25%,rgba(255,255,255,.85) 43%,rgba(255,255,255,.24) 78%,rgba(255,255,255,.08) 100%),url('fotos/local-3dcity.jpg') center/cover no-repeat}
+html[data-store-theme="white"] .hero-rejilla,html[data-store-theme="white"] .hero-glow{display:none}
+html[data-store-theme="white"] .hero .lede{color:#405153}
+html[data-store-theme="white"] .hero .btn.line{color:#071313;box-shadow:inset 0 0 0 1.5px #718080}
+html[data-store-theme="white"] .home .top:not(.solid){--ink:#071313;--stage:#fff;color:#071313}
+html[data-store-theme="white"] .promo-box{background:#f5f7f7;color:#071313}
+html[data-store-theme="white"] .promo-txt .h2{color:#071313!important}
+html[data-store-theme="white"] .promo-txt p{color:#405153}
+html[data-store-theme="white"] footer{background:#f5f7f7;color:#405153;border-top:1px solid #dce4e4}
+html[data-store-theme="white"] footer b,html[data-store-theme="white"] footer a{color:#071313}
+html[data-store-theme="white"] footer a:hover{color:#1f72c4}
+@media(max-width:560px){.store-theme{font-size:12px;padding:7px 8px}.top .wrap{grid-template-columns:auto 1fr;gap:5px}.top .tools{gap:3px}}
+.store-theme{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%}.store-theme svg{width:21px;height:21px}
+@media(max-width:900px){html[data-store-theme="white"] .hero-bg{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 48%,rgba(255,255,255,.58) 100%),url('fotos/local-3dcity-movil.jpg') center/cover no-repeat}}
+.pagehead .sub,.crumbs{color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.pagehead .kicker{color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.printer .art{grid-template-rows:minmax(0,1fr)}
+.printer .pphoto{max-width:100%;min-height:0;height:100%}
+@media(prefers-color-scheme:dark){html:not([data-store-theme="white"]) .printer .pphoto{mix-blend-mode:normal;border-radius:12px}}
+@media(max-width:560px){
+  .store-theme{width:44px;height:44px;flex:none}
+  .top .tools{min-width:0}
+  .fab{display:none}
+  .wafab{width:50px;height:50px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .wafab svg{width:26px;height:26px}
+  .pg-cart .wafab{display:none}
+}

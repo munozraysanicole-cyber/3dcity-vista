@@ -1,0 +1,160 @@
+/* =====================================================================
+   3D CITY · BLOQUES
+   Cada sección es una pieza de color "impresa" en capas: bordes
+   redondeados, líneas de capa finas y un borde inferior como la última
+   capa. Todas comparten el mismo radio y separación para verse como
+   una sola unidad. Se carga al final para mandar sobre lo anterior.
+   ===================================================================== */
+:root{
+  --blk-gap:clamp(8px,1vw,14px);
+  --blk-r:clamp(22px,2.6vw,36px);
+  --layer:repeating-linear-gradient(180deg,rgba(7,19,19,.05) 0 1px,transparent 1px 7px);
+  --b-mint:#DCF4E4; --b-sky:#E0EEFB; --b-sun:#FFF1C7; --b-coral:#FFE3D8; --b-lilac:#EAE3FA; --b-cloud:#F1F4F4;
+  --b-ink:#0B1A1B;
+}
+body{background:#fff}
+main{display:flex; flex-direction:column; gap:var(--blk-gap); padding:var(--blk-gap)}
+
+/* ---------- el bloque: neutro, y se ilumina al pasar por encima ---------- */
+main > section{
+  position:relative; border-radius:var(--blk-r); overflow:clip;
+  --blk:var(--b-cloud); --glow:10,165,63;
+  background-color:var(--blk) !important;
+  background-image:var(--layer);
+  box-shadow:inset 0 -7px 0 color-mix(in oklab,var(--blk) 85%,#071313 15%), 0 0 0 0 rgba(var(--glow),0);
+  transition:background-color .45s var(--ease-out), box-shadow .45s var(--ease-out);
+}
+main > section::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0;
+  background:radial-gradient(120% 70% at 50% 0%,rgba(var(--glow),.13),transparent 60%), repeating-linear-gradient(180deg,rgba(var(--glow),.07) 0 1px,transparent 1px 7px);
+  transition:opacity .45s var(--ease-out)}
+main > section.lit{
+  background-color:#fff !important;
+  box-shadow:inset 0 -7px 0 rgba(var(--glow),.35), 0 0 0 2px rgba(var(--glow),.32), 0 30px 80px -34px rgba(var(--glow),.6);
+}
+main > section.lit::after{opacity:1}
+main > section > .wrap{position:relative; z-index:1}
+main > section.explorer{overflow:visible}
+/* Los bloques oscuros conservan contraste aunque el filamento cambie el fondo. */
+html:not([data-store-theme="white"]){--base:#0b1211;--base-ink:#ecf1ee;--card:#17211f;--card-ink:#ecf1ee;--muted:#b8c6c0;--soft:#182320;--line:rgba(236,241,238,.18);--green-ink:#67dc91;--blue-strong:#78baff}
+html:not([data-store-theme="white"]) body{background:#0b1211}
+html:not([data-store-theme="white"]) main > section:not(.hero):not(.promo){--blk:#17211f;--ink:#ecf1ee;--stage:#17211f;color:#ecf1ee;background-color:#17211f !important}
+html:not([data-store-theme="white"]) main > section.lit:not(.hero):not(.promo){background-color:#20302a !important}
+html:not([data-store-theme="white"]) main > section :is(.mat,.gcard,.ccard,.waband,.printer,.qbtn,.step,.faq-item,.compare-card,.ams-list li){background:#24312d !important;color:#ecf1ee}
+html:not([data-store-theme="white"]) .explorer .panel{background:#17211f;color:#ecf1ee}
+html:not([data-store-theme="white"]) .explorer .btn.ghost{color:#ecf1ee;background:#34443e}
+html:not([data-store-theme="white"]) .explorer .row:not(.is-active){opacity:.9}
+main > section.sec, main > section.pagehead{padding-block:clamp(40px,7vh,88px) !important}
+main > section.pagehead{padding-bottom:clamp(30px,5vh,56px) !important}
+
+/* la sección de filamentos del inicio: cuadro verde Creality */
+main > section.blk-creality{--blk:#1FA84A; color:#fff}
+main > section.blk-creality.lit{background-color:#22B850 !important; box-shadow:inset 0 -7px 0 rgba(0,0,0,.18), 0 0 0 2px rgba(255,255,255,.5), 0 30px 80px -30px rgba(31,168,74,.8)}
+main > section.blk-creality::after{background:radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.22),transparent 60%)}
+.blk-creality :is(.h2,.sub,.kicker,.go){color:#fff !important}
+.blk-creality .kicker::before{background:#fff}
+.blk-creality .sub{opacity:.92}
+.blk-creality .mat{box-shadow:0 18px 40px -26px rgba(0,0,0,.45)}
+
+/* tarjetas dentro de un bloque: blancas, para que resalten sobre el color */
+main > section :is(.mat,.gcard,.ccard,.waband,.printer,.qbtn,.step,.faq-item,.compare-card,.ams-list li){background:#fff !important}
+main > section .perk-grid{border-color:rgba(7,19,19,.12)}
+
+/* el bloque oscuro (promo) es en sí la pieza */
+main > section.promo{background:transparent !important; background-image:none; box-shadow:none; padding:0 !important; overflow:visible}
+.promo-box{border-radius:var(--blk-r) !important; background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 7px)}
+html[data-store-theme="white"] .promo-box{background-color:var(--b-ink) !important; color:#fff}
+html[data-store-theme="white"] .promo-txt .h2{color:#fff !important}
+html[data-store-theme="white"] .promo-txt p{color:#C9D3D5}
+
+/* ---------- hero: primer bloque, con la foto del local ---------- */
+.home main > section.hero{
+  margin-top:0 !important; padding-top:0 !important;
+  min-height:min(760px,calc(100dvh - 110px)) !important;
+  --blk:#fff;
+}
+.home .hero .wrap{padding-block:clamp(48px,9vh,110px)}
+.hero h1 .pl{display:block; width:max-content; max-width:100%}
+.hero h1{position:relative}
+.hero h1 .pl.printing{clip-path:inset(100% 0 0 0)}
+
+/* boquilla que imprime el título */
+.nozzle{position:absolute; left:0; top:0; width:54px; height:78px; pointer-events:none; z-index:2; will-change:transform; filter:drop-shadow(0 6px 10px rgba(7,19,19,.25))}
+.nozzle svg{width:100%; height:100%; display:block; overflow:visible}
+.nozzle .melt{transform-origin:27px 74px; animation:melt .18s linear infinite alternate}
+@keyframes melt{to{transform:scaleY(1.6)}}
+.print-edge{position:absolute; left:0; height:3px; border-radius:2px; background:var(--green); box-shadow:0 0 12px var(--green); pointer-events:none; opacity:.9}
+
+/* ---------- aparece capa por capa al entrar en pantalla ---------- */
+html.blk-anim main > section:not(.hero):not(.shown){clip-path:inset(100% 0 0 0 round var(--blk-r))}
+html.blk-anim main > section.shown:not(.hero){animation:printBlock .45s steps(12,end) both}
+@keyframes printBlock{from{clip-path:inset(100% 0 0 0 round var(--blk-r))} to{clip-path:inset(0 0 0 0 round var(--blk-r))}}
+
+/* ---------- navegación: Filamentos e Impresoras directos ---------- */
+.nav a[href="filamentos.html"],.nav a[href="impresoras.html"]{font-weight:600}
+
+/* ---------- contacto: tarjetas con ícono que llevan a cada red ---------- */
+.ccards{gap:clamp(12px,1.4vw,18px)}
+.ccard{position:relative; text-decoration:none; color:var(--card-ink); border:1.5px solid transparent; box-shadow:inset 0 -5px 0 rgba(7,19,19,.07);
+  transition:transform .35s var(--spring), background-color .3s, color .3s, box-shadow .3s; --tone:var(--green)}
+.ccard .cico{display:grid; place-items:center; width:58px; height:58px; border-radius:18px; background:color-mix(in oklab,var(--tone) 14%,#fff); color:var(--tone); margin-bottom:8px;
+  transition:transform .45s var(--spring), background-color .3s, color .3s}
+.ccard .cico svg{width:30px; height:30px}
+.ccard b{font-size:21px}
+.ccard .cgo{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-weight:700; font-size:15px; color:var(--tone)}
+.ccard .cgo i{font-style:normal; transition:transform .3s var(--spring)}
+.c-wa{--tone:#0AA53F} .c-ig{--tone:#D62976} .c-pin{--tone:#2A86DF} .c-clock{--tone:#D98E04}
+a.ccard:hover,a.ccard:focus-visible{transform:translateY(-8px) rotate(-.6deg); background-color:var(--tone) !important; color:#fff; box-shadow:0 26px 44px -24px var(--tone), inset 0 -5px 0 rgba(0,0,0,.18)}
+.c-ig:hover,.c-ig:focus-visible{background-image:linear-gradient(135deg,#FEDA75,#FA7E1E 25%,#D62976 55%,#962FBF 80%,#4F5BD5) !important}
+a.ccard:hover .cico,a.ccard:focus-visible .cico{background:#fff; transform:rotate(-10deg) scale(1.12); animation:wiggle .5s .1s}
+a.ccard:hover .ck,a.ccard:hover .cgo,a.ccard:focus-visible .ck,a.ccard:focus-visible .cgo{color:#fff}
+a.ccard:hover .cgo i{transform:translateX(6px)}
+@keyframes wiggle{40%{transform:rotate(8deg) scale(1.12)} 70%{transform:rotate(-6deg) scale(1.12)}}
+
+/* ---------- avatar del dueño en "¿En qué te ayudamos?" ---------- */
+[data-avatar]{position:relative}
+.tio{position:absolute; left:0; top:0; width:112px; height:128px; z-index:5; pointer-events:none;
+  transition:transform .55s var(--spring); will-change:transform}
+.tio svg{width:100%; height:100%; display:block; overflow:visible; image-rendering:pixelated}
+.tio .px-arm,.tio .px-blink{visibility:hidden}
+.tio:not(.tap):not(.wave) .a-rest{visibility:visible}
+.tio.tap .a-tap1{animation:fA .6s steps(1,end) infinite}
+.tio.tap .a-tap2{animation:fB .6s steps(1,end) infinite}
+.tio.wave .a-wave1{animation:fA .5s steps(1,end) infinite}
+.tio.wave .a-wave2{animation:fB .5s steps(1,end) infinite}
+@keyframes fA{0%{visibility:visible} 50%{visibility:hidden}}
+@keyframes fB{0%{visibility:hidden} 50%{visibility:visible}}
+.tio .px-blink{animation:pxBlink 4s steps(1,end) infinite}
+@keyframes pxBlink{0%{visibility:hidden} 94%{visibility:visible} 98%{visibility:hidden}}
+.tio .body-all{animation:bob 1.2s steps(2,end) infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
+.tio .hop{animation:hop .5s steps(5,end)}
+@keyframes hop{40%{transform:translateY(-24px)}}
+.tio.yay .body-all{animation:yay .7s steps(4,end) 2}
+@keyframes yay{50%{transform:translateY(-20px)}}
+.tap-pulse{animation:tapPulse .6s steps(1,end) infinite}
+@keyframes tapPulse{0%{box-shadow:0 0 0 3px rgba(10,165,63,.55)} 50%{transform:translateY(2px); box-shadow:0 0 0 3px rgba(10,165,63,.9)}}
+.tio-bubble{position:absolute; left:50%; bottom:calc(100% - 2px); transform:translateX(-50%); white-space:nowrap; background:#fff; color:#071313; font:9px/1.4 'Press Start 2P',monospace;
+  padding:7px 9px; border-radius:0; opacity:0; box-shadow:0 -3px 0 #071313,0 3px 0 #071313,-3px 0 0 #071313,3px 0 0 #071313; transition:opacity .2s steps(2)}
+.tio-bubble::after{content:""; position:absolute; left:50%; top:calc(100% + 3px); width:6px; height:6px; background:#071313; transform:translateX(-50%); box-shadow:3px 3px 0 #071313}
+.tio.talk .tio-bubble{opacity:1}
+
+@media (max-width:560px){ main{padding:6px; gap:8px} .tio{width:90px; height:103px} }
+@media (prefers-reduced-motion:reduce){
+  html.blk-anim main > section:not(.hero){clip-path:none !important; animation:none !important}
+  .tio *,.tio{animation:none !important; transition:none !important}
+  .tap-pulse{animation:none}
+}
+
+/* en las opciones cortas de contacto, espacio entre filas para que el avatar quepa sentado */
+.quick-grid[data-avatar]{row-gap:clamp(78px,9vw,96px); padding-top:8px}
+.quick-grid[data-avatar] .tio{width:90px; height:103px}
+html.blk-anim main > section.no-print{clip-path:none !important; animation:none !important}
+
+/* pie: enlaces legales · carrito: botón de tarjeta · resultado del pago */
+.flegal a{text-decoration:underline; text-underline-offset:3px}
+.pay-card{width:100%; margin-bottom:6px}
+.pay-card svg{width:22px; height:22px}
+#payNote{margin:0 0 14px}
+.legal article p{max-width:70ch}
+body[data-estado="aprobado"] .pay-result #resT{color:var(--green-ink)}
+body[data-estado="rechazado"] .pay-result #resT,body[data-estado="error"] .pay-result #resT{color:#B42318}
